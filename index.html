@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DEPORTKIN · Kinesiología, rehabilitación y tienda</title>
+  <meta name="description" content="DEPORTKIN: consultorio de kinesiología y tienda de productos para rehabilitación, recuperación muscular y actividad física. Recuperá tu movimiento. Potenciá tu rendimiento.">
+  <meta name="theme-color" content="#06060b">
+  <!-- Completar con el dominio definitivo -->
+  <!-- <link rel="canonical" href="https://www.deportkin.com.ar/"> -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="DEPORTKIN · Recuperá tu movimiento. Potenciá tu rendimiento.">
+  <meta property="og:description" content="Consultorio de kinesiología y tienda especializada en rehabilitación, recuperación y actividad física.">
+  <meta property="og:image" content="img/logo-provisorio.png">
+  <meta property="og:locale" content="es_AR">
+  <link rel="icon" href="img/isotipo-provisorio.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,400..900;1,62..125,400..900&family=Manrope:wght@400;500;600;700&display=swap">
+  <link rel="preload" as="image" href="img/hero-atleta-provisorio.webp">
+  <link rel="stylesheet" href="css/styles.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "MedicalClinic",
+    "name": "DEPORTKIN",
+    "description": "Consultorio de kinesiología con tienda de productos para rehabilitación, recuperación muscular y actividad física.",
+    "medicalSpecialty": "PhysicalTherapy"
+  }
+  </script>
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Saltar al contenido</a>
+
+  <!-- ================= HEADER ================= -->
+  <header class="header" id="header">
+    <div class="container header__in">
+      <a class="brand" href="#inicio" aria-label="DEPORTKIN, ir al inicio">
+        <img src="img/logo-provisorio.png" alt="DEPORTKIN Ortopedia" width="172" height="72">
+      </a>
+      <nav class="nav" id="nav" aria-label="Principal">
+        <a href="#inicio">Inicio</a>
+        <a href="#consultorio" data-area="clinic">Consultorio</a>
+        <a href="#servicios" data-area="clinic">Servicios</a>
+        <a href="#tienda" data-area="shop">Tienda</a>
+        <a href="#contacto">Contacto</a>
+        <a class="btn btn--ghost nav__cta-m" href="#turnos">Pedir turno</a>
+      </nav>
+      <div class="header__actions">
+        <a class="btn btn--outline btn--violet btn--sm header__cta" href="#turnos" data-icon="calendar" data-icon-after="arrowRight">Reservar turno</a>
+        <button class="burger" id="burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav"><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ================= HERO ================= -->
+    <section class="hero" id="inicio" aria-labelledby="hero-title">
+      <div class="hero__bg" aria-hidden="true">
+        <div class="hero__glow hero__glow--a"></div>
+        <div class="hero__glow hero__glow--b"></div>
+        <div class="hero__streaks"><i></i><i></i><i></i></div>
+      </div>
+
+      <div class="container hero__in">
+        <h1 class="hero__title" id="hero-title">
+          <span class="hero__kicker">Recuperá tu movimiento.</span>
+          <span class="hero__stage">
+            <span class="hero__word" aria-hidden="true"><span class="hero__word-a">DEPORT</span><span class="hero__word-b">KIN</span></span>
+            <!-- Foto del hero: reemplazar por la foto original (ideal: PNG/WebP con el atleta recortado) -->
+            <img class="hero__athlete" src="img/hero-atleta-provisorio.webp" alt="" width="1160" height="980" fetchpriority="high" decoding="async">
+          </span>
+          <span class="hero__sub">Potenciá tu <span class="hero__sub-em">rendimiento</span><span class="hero__dot">.</span></span>
+        </h1>
+        <p class="hero__lead">En DEPORTKIN trabajamos para acompañarte en cada etapa de tu recuperación, ayudándote a alcanzar tu mejor versión.</p>
+        <div class="hero__ctas">
+          <a class="btn btn--outline btn--violet" href="#servicios" data-icon-after="arrowRight">Conocé nuestros servicios</a>
+          <a class="hero__link" href="#tienda"><span class="hero__link-ic" data-icon="bag"></span>Explorá la tienda</a>
+        </div>
+        <ul class="hero__pills" id="hero-pills" aria-label="Áreas de trabajo"></ul>
+      </div>
+
+      <a class="hero__scroll" href="#areas" aria-label="Bajar a las secciones"><span></span></a>
+    </section>
+
+    <!-- ================= DOS ÁREAS ================= -->
+    <section class="areas" id="areas" aria-label="Áreas de DEPORTKIN">
+      <div class="container areas__grid">
+        <a class="area area--clinic reveal" href="#consultorio">
+          <span class="area__num">A</span>
+          <span class="area__k">Consultorio</span>
+          <strong class="area__t">Kinesiología y rehabilitación</strong>
+          <span class="area__d">Conocé el centro, cómo trabajamos y los servicios del consultorio.</span>
+          <span class="area__go" data-icon="arrowUpRight"></span>
+        </a>
+        <a class="area area--shop reveal" href="#tienda">
+          <span class="area__num">B</span>
+          <span class="area__k">Tienda</span>
+          <strong class="area__t">Productos para tu recuperación</strong>
+          <span class="area__d">Rehabilitación, recuperación muscular, accesorios y equipamiento.</span>
+          <span class="area__go" data-icon="arrowUpRight"></span>
+        </a>
+      </div>
+    </section>
+
+    <!-- ================= CONSULTORIO ================= -->
+    <section class="section clinic" id="consultorio" data-area="clinic" aria-labelledby="clinic-title">
+      <div class="container">
+        <div class="clinic__head">
+          <div>
+            <p class="eyebrow reveal"><span class="eyebrow__bar"></span>A · El consultorio</p>
+            <h2 class="h2 reveal" id="clinic-title" data-bind="about.title"></h2>
+          </div>
+          <div class="clinic__intro reveal">
+            <p class="lead" data-bind="about.intro"></p>
+            <p class="muted" data-bind="about.body"></p>
+          </div>
+        </div>
+
+        <div class="gallery" id="gallery"></div>
+
+        <div class="pillars" id="pillars"></div>
+
+        <div class="team">
+          <div class="team__head">
+            <p class="eyebrow reveal"><span class="eyebrow__bar"></span>Equipo profesional</p>
+            <h3 class="h3 reveal">Quiénes te acompañan</h3>
+          </div>
+          <div class="team__grid" id="team"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SERVICIOS ================= -->
+    <section class="section services" id="servicios" data-area="clinic" aria-labelledby="services-title">
+      <div class="container">
+        <div class="section__head">
+          <div>
+            <p class="eyebrow reveal"><span class="eyebrow__bar"></span>Servicios de kinesiología</p>
+            <h2 class="h2 reveal" id="services-title">Un abordaje para cada etapa.</h2>
+          </div>
+          <a class="btn btn--outline btn--sm reveal" href="#turnos" data-icon="calendar">Consultar un servicio</a>
+        </div>
+        <div class="svc" id="services">
+          <ol class="svc__list" role="tablist" aria-label="Servicios"></ol>
+          <div class="svc__panel" id="service-panel" role="tabpanel" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TIENDA ================= -->
+    <section class="section shop" id="tienda" data-area="shop" aria-labelledby="shop-title">
+      <div class="container">
+        <div class="shop__hero">
+          <p class="eyebrow reveal"><span class="eyebrow__bar"></span>B · Tienda DEPORTKIN</p>
+          <h2 class="h2 h2--xl reveal" id="shop-title">Equipate para <span class="grad grad--shop">recuperarte mejor.</span></h2>
+          <div class="cats reveal" id="cat-tiles"></div>
+        </div>
+
+        <!-- Destacados -->
+        <div class="spot" id="featured" aria-labelledby="featured-title">
+          <h3 class="sr-only" id="featured-title">Productos destacados</h3>
+        </div>
+
+        <!-- Catálogo -->
+        <div class="catalog" id="catalogo">
+          <div class="catalog__bar">
+            <h3 class="h3">Catálogo</h3>
+            <div class="catalog__tools">
+              <label class="search">
+                <span data-icon="search"></span>
+                <span class="sr-only">Buscar productos</span>
+                <input type="search" id="q" placeholder="Buscar productos" autocomplete="off">
+              </label>
+              <label class="select">
+                <span class="sr-only">Ordenar</span>
+                <select id="sort">
+                  <option value="relevance">Destacados primero</option>
+                  <option value="price-asc">Menor precio</option>
+                  <option value="price-desc">Mayor precio</option>
+                  <option value="name">Nombre A–Z</option>
+                </select>
+              </label>
+            </div>
+          </div>
+          <div class="chips" id="chips" role="group" aria-label="Filtrar por categoría"></div>
+          <p class="catalog__count" id="count" aria-live="polite"></p>
+          <div class="grid" id="grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TURNOS + CONTACTO ================= -->
+    <section class="section contact" id="contacto" aria-labelledby="contact-title">
+      <div class="container">
+        <div class="section__head">
+          <div>
+            <p class="eyebrow reveal"><span class="eyebrow__bar"></span>Contacto y turnos</p>
+            <h2 class="h2 reveal" id="contact-title">Empecemos a moverte.</h2>
+          </div>
+        </div>
+
+        <div class="contact__grid">
+          <form class="booking reveal" id="turnos" novalidate>
+            <h3 class="h3">Solicitá tu turno</h3>
+            <p class="muted small" id="booking-note"></p>
+            <div class="field-row">
+              <label class="field"><span>Nombre y apellido</span><input name="nombre" required autocomplete="name"></label>
+              <label class="field"><span>Teléfono</span><input name="telefono" type="tel" required autocomplete="tel"></label>
+            </div>
+            <label class="field"><span>Servicio</span><select name="servicio" id="booking-service"></select></label>
+            <div class="field-row">
+              <label class="field"><span>Día preferido</span><input name="dia" type="date"></label>
+              <label class="field"><span>Franja horaria</span>
+                <select name="franja"><option value="">Indistinto</option><option>Mañana</option><option>Tarde</option><option>Noche</option></select>
+              </label>
+            </div>
+            <label class="field"><span>Mensaje (opcional)</span><textarea name="mensaje" rows="3"></textarea></label>
+            <button class="btn btn--primary btn--block" type="submit" data-icon="calendar">Solicitar turno</button>
+            <p class="form-status" id="booking-status" role="status"></p>
+          </form>
+
+          <div class="info">
+            <a class="wa reveal" id="wa-main" href="#turnos">
+              <span class="wa__ic" data-icon="chat"></span>
+              <span><strong>Escribinos por WhatsApp</strong><small id="wa-sub"></small></span>
+              <span class="wa__go" data-icon="arrowUpRight"></span>
+            </a>
+            <div class="info__card reveal">
+              <h3 class="info__t"><span data-icon="mapPin"></span>Ubicación</h3>
+              <p id="address"></p>
+              <div class="map" id="map"></div>
+            </div>
+            <div class="info__row">
+              <div class="info__card reveal">
+                <h3 class="info__t"><span data-icon="clock"></span>Horarios</h3>
+                <ul class="hours" id="hours"></ul>
+              </div>
+              <div class="info__card reveal">
+                <h3 class="info__t"><span data-icon="instagram"></span>Redes</h3>
+                <ul class="socials" id="socials"></ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="footer">
+    <div class="container footer__in">
+      <div class="footer__brand">
+        <img src="img/logo-provisorio.png" alt="DEPORTKIN Ortopedia" width="172" height="72" loading="lazy">
+        <p class="muted small">Recuperá tu movimiento. Potenciá tu rendimiento.</p>
+      </div>
+      <nav class="footer__nav" aria-label="Pie de página">
+        <div><strong>Consultorio</strong><a href="#consultorio">El centro</a><a href="#servicios">Servicios</a><a href="#turnos">Turnos</a></div>
+        <div><strong>Tienda</strong><a href="#featured">Destacados</a><a href="#catalogo">Catálogo</a><a href="#contacto">Consultas</a></div>
+      </nav>
+    </div>
+    <div class="container footer__legal small muted">© <span id="year"></span> DEPORTKIN. Todos los derechos reservados.</div>
+  </footer>
+
+  <a class="wa-float" id="wa-float" href="#contacto" aria-label="Contactar por WhatsApp"><span data-icon="chat"></span></a>
+
+  <!-- Ficha de producto -->
+  <dialog class="pd" id="product-dialog" aria-labelledby="pd-title">
+    <div class="pd__in" id="pd-content"></div>
+  </dialog>
+</body>
+</html>
