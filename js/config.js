@@ -17,7 +17,7 @@ export const config = {
 
   contact: {
     // Formato internacional sin "+", espacios ni guiones. Ej: 5491112345678
-    whatsapp: '',
+    whatsapp: '5493482290963',
     phone: '',
     email: '',
     address: '',
@@ -56,8 +56,6 @@ export const config = {
    * Preparado para: 'mercadopago' | 'api' cuando haya integración real.
    */
   commerce: {
-    currency: 'ARS',
-    locale: 'es-AR',
     checkout: null,
   },
 };

@@ -12,11 +12,6 @@ const esc = (s = '') =>
 
 const catById = Object.fromEntries(categories.map((c) => [c.id, c]));
 
-const money = (n) =>
-  typeof n === 'number'
-    ? new Intl.NumberFormat(config.commerce.locale, { style: 'currency', currency: config.commerce.currency, maximumFractionDigits: 0 }).format(n)
-    : 'Precio a confirmar';
-
 /** Devuelve el link de WhatsApp o null si el número todavía no está configurado. */
 const waLink = (text = '') =>
   config.contact.whatsapp ? `https://wa.me/${config.contact.whatsapp}${text ? `?text=${encodeURIComponent(text)}` : ''}` : null;
@@ -36,6 +31,11 @@ const consultLink = (text, label, cls = 'btn btn--primary') => {
     ? `<a class="${cls}" href="${href}" target="_blank" rel="noopener">${icon('chat')}<span>${label}</span></a>`
     : `<a class="${cls}" href="#contacto" data-close-dialog title="WhatsApp pendiente de configuración">${icon('chat')}<span>${label}</span></a>`;
 };
+
+const productMsg = (p) => `Hola DEPORTKIN, quiero consultar por: ${p.name}`;
+
+const ticks = (items) =>
+  items.length ? `<ul class="ticks">${items.map((s) => `<li>${icon('check')}${esc(s)}</li>`).join('')}</ul>` : '';
 
 function hydrateIcons(root = document) {
   $$('[data-icon]', root).forEach((el) => {
@@ -171,7 +171,7 @@ const productCard = (p, i) => {
       <h4 class="card__name">${esc(p.name)}</h4>
       <p class="card__sum small muted">${esc(p.summary)}</p>
       <div class="card__foot">
-        <span class="price ${p.price == null ? 'price--tbd' : ''}">${money(p.price)}</span>
+        ${consultLink(productMsg(p), 'Consultar', 'card__wa')}
         <span class="card__more">Ver producto ${icon('arrowRight')}</span>
       </div>
     </div>
@@ -196,28 +196,32 @@ function renderShop() {
     `<button class="chip" aria-pressed="true" data-cat="all">Todos</button>` +
     categories.map((c) => `<button class="chip" aria-pressed="false" data-cat="${c.id}">${esc(c.name)}</button>`).join('');
 
-  const state = { cat: 'all', q: '', sort: 'relevance' };
+  const PAGE = 12; // productos que se muestran por tanda
+  const state = { cat: 'all', q: '', sort: 'relevance', shown: PAGE };
+  const more = $('#more');
   const grid = $('#grid');
 
   const norm = (s) => s.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase();
 
-  const apply = () => {
+  // keep: conserva la cantidad de productos ya desplegados (botón "Ver más")
+  const apply = (keep = false) => {
+    if (!keep) state.shown = PAGE;
     const q = norm(state.q.trim());
     let list = products.filter(
       (p) =>
         (state.cat === 'all' || p.category === state.cat) &&
         (!q || norm(`${p.name} ${p.summary} ${catById[p.category]?.name || ''}`).includes(q))
     );
-    const byPrice = (dir) => (a, b) => (a.price == null) - (b.price == null) || dir * ((a.price ?? 0) - (b.price ?? 0));
-    if (state.sort === 'price-asc') list = [...list].sort(byPrice(1));
-    if (state.sort === 'price-desc') list = [...list].sort(byPrice(-1));
     if (state.sort === 'name') list = [...list].sort((a, b) => a.name.localeCompare(b.name, 'es'));
     if (state.sort === 'relevance') list = [...list].sort((a, b) => b.featured - a.featured);
 
     $('#count').textContent = `${list.length} ${list.length === 1 ? 'producto' : 'productos'}`;
     grid.innerHTML = list.length
-      ? list.map(productCard).join('')
+      ? list.slice(0, state.shown).map(productCard).join('')
       : `<div class="empty">${icon('search')}<p>No encontramos productos con ese criterio.</p><button class="btn btn--outline btn--sm" data-reset>Ver todo el catálogo</button></div>`;
+    const left = list.length - state.shown;
+    more.hidden = left <= 0;
+    more.textContent = `Ver más productos (${left})`;
     observeReveal(grid);
   };
 
@@ -243,6 +247,13 @@ function renderShop() {
     t = setTimeout(() => ((state.q = e.target.value), apply()), 120);
   });
   $('#sort').addEventListener('change', (e) => ((state.sort = e.target.value), apply()));
+  more.addEventListener('click', () => {
+    const from = state.shown;
+    state.shown += PAGE;
+    apply(true);
+    $$('.card', grid).forEach((c, i) => i < from && c.classList.add('is-in')); // sin re-animar los ya vistos
+    $$('.card__hit', grid)[from]?.focus({ preventScroll: true });
+  });
   grid.addEventListener('click', (e) => {
     if (e.target.closest('[data-reset]')) {
       $('#q').value = '';
@@ -304,11 +315,10 @@ function renderFeatured() {
         <span class="badge badge--lg">Destacado · ${esc(c.name || '')}</span>
         <h4 class="spot__name">${esc(p.name)}</h4>
         <p class="muted">${esc(p.summary)}</p>
-        <ul class="ticks">${p.specs.map((s) => `<li>${icon('check')}${esc(s)}</li>`).join('')}</ul>
+        ${ticks(p.specs)}
         <div class="spot__buy">
-          <span class="price price--xl ${p.price == null ? 'price--tbd' : ''}">${money(p.price)}</span>
           <div class="spot__ctas">
-            ${consultLink(`Hola DEPORTKIN, quiero consultar por: ${p.name}`, 'Consultar', 'btn btn--shop-solid')}
+            ${consultLink(productMsg(p), 'Consultar', 'btn btn--shop-solid')}
             <button class="btn btn--outline" data-product="${p.id}">Ver ficha</button>
           </div>
         </div>
@@ -344,11 +354,10 @@ function setupProductDialog() {
       <div class="pd__info">
         <span class="card__cat">${esc(c.name || '')}${p.sku ? ` · SKU ${esc(p.sku)}` : ''}</span>
         <h3 class="pd__name" id="pd-title">${esc(p.name)}</h3>
-        <span class="price price--xl ${p.price == null ? 'price--tbd' : ''}">${money(p.price)}</span>
         <p class="muted">${esc(p.description)}</p>
-        <ul class="ticks">${p.specs.map((s) => `<li>${icon('check')}${esc(s)}</li>`).join('')}</ul>
+        ${ticks(p.specs)}
         <div class="pd__ctas">
-          ${consultLink(`Hola DEPORTKIN, quiero consultar por: ${p.name}`, 'Consultar por WhatsApp', 'btn btn--shop-solid btn--block')}
+          ${consultLink(productMsg(p), 'Consultar por WhatsApp', 'btn btn--shop-solid btn--block')}
         </div>
         <p class="small muted pd__note">${icon('info')} La compra se coordina por consulta directa con el local.</p>
       </div>`;
