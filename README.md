@@ -24,6 +24,7 @@ Todo lo que está vacío se muestra como «a confirmar» y las imágenes faltant
 - Fotos del establecimiento (4 espacios).
 - Confirmar qué productos van como destacados (`featured` en la lista `catalog` de `js/data.js`).
 - Dirección, horarios y redes.
+- **Al lanzar**: borrar `<meta name="robots" content="noindex, nofollow">` de `index.html`; mientras esté, Google no muestra la página.
 - Dominio definitivo (`<link rel="canonical">` y `og:image` en `index.html`).
 
 ## Funcionamiento actual (sin funciones simuladas)
