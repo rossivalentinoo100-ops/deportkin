@@ -507,6 +507,7 @@ function setupNav() {
 
   const toggle = (open) => {
     burger.setAttribute('aria-expanded', String(open));
+    burger.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
     document.body.classList.toggle('menu-open', open);
   };
   burger.addEventListener('click', () => toggle(burger.getAttribute('aria-expanded') !== 'true'));

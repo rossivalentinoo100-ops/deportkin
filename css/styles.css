@@ -132,12 +132,35 @@ button { cursor: pointer; background: none; border: 0; padding: 0; }
 .nav a.is-active::after, .nav a:not(.btn):hover::after { transform: scaleX(1); }
 .nav__cta-m { display: none; }
 .header__actions { display: flex; align-items: center; gap: 12px; }
-.burger { display: none; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line-2); position: relative; }
-.burger span { position: absolute; left: 13px; right: 13px; height: 2px; background: var(--text); border-radius: 2px; transition: transform 0.35s var(--ease), top 0.35s var(--ease); }
-.burger span:first-child { top: 17px; }
-.burger span:last-child { top: 25px; right: 18px; }
-.menu-open .burger span:first-child { top: 21px; transform: rotate(45deg); }
-.menu-open .burger span:last-child { top: 21px; right: 13px; transform: rotate(-45deg); }
+/* Botón de menú: tres líneas con puntos de luz que las recorren; al abrir forman una X */
+.burger { display: none; width: 48px; height: 48px; border-radius: 50%; position: relative; background: rgba(139, 77, 255, 0.1); transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease); -webkit-tap-highlight-color: transparent; }
+.burger:focus-visible { border-radius: 50%; }
+.burger:hover, .menu-open .burger { box-shadow: 0 0 24px -4px rgba(109, 107, 255, 0.75); }
+.burger:active { transform: scale(0.88); }
+.burger::before { /* anillo de luz que gira */
+  content: ''; position: absolute; inset: 0; border-radius: 50%; padding: 1.5px;
+  background: conic-gradient(rgba(155, 92, 255, 0.25), #9b5cff 25%, #4cc3f5 45%, rgba(76, 195, 245, 0.15) 60%, rgba(155, 92, 255, 0.25));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  animation: burger-ring 3.5s linear infinite;
+}
+.burger__lines { position: absolute; inset: 0; }
+.burger__lines i { position: absolute; left: 13px; width: 22px; height: 2.5px; border-radius: 2px; background: var(--text); transition: transform 0.45s var(--ease), opacity 0.25s; }
+.burger__lines i:nth-child(1) { top: 15.75px; --d: 0s; }
+.burger__lines i:nth-child(2) { top: 22.75px; --d: -0.45s; }
+.burger__lines i:nth-child(3) { top: 29.75px; --d: -0.9s; }
+.burger__lines i::after { /* punto; el borde oscuro lo despega de la línea */
+  content: ''; position: absolute; left: -1px; top: -2.25px; width: 7px; height: 7px; border-radius: 50%;
+  background: var(--blue); box-shadow: 0 0 0 1.5px #14101f, 0 0 9px 2px rgba(76, 195, 245, 0.7);
+  transition: opacity 0.2s; animation: burger-dot 1.35s cubic-bezier(0.45, 0, 0.55, 1) var(--d) infinite alternate;
+}
+.burger__lines i:nth-child(2)::after { background: var(--violet-2); box-shadow: 0 0 0 1.5px #14101f, 0 0 9px 2px rgba(155, 92, 255, 0.8); }
+.menu-open .burger__lines i::after { opacity: 0; }
+.menu-open .burger__lines i:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.menu-open .burger__lines i:nth-child(2) { transform: scaleX(0); opacity: 0; }
+.menu-open .burger__lines i:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+@keyframes burger-ring { to { transform: rotate(1turn); } }
+@keyframes burger-dot { from { transform: translateX(0); } to { transform: translateX(17px); } }
 
 /* ---------- HERO ----------
    Capas: fondo → palabra DEPORTKIN → atleta recortado → textos y botones.
@@ -580,6 +603,7 @@ button { cursor: pointer; background: none; border: 0; padding: 0; }
   :root { --header-h: 68px; }
   .brand img { height: 44px; }
   .header__cta { display: none; }
+  .header__actions { margin-left: auto; }
   .burger { display: block; }
   .nav {
     position: fixed; inset: var(--header-h) 0 auto; flex-direction: column; gap: 0; padding: 12px var(--pad) 28px;
